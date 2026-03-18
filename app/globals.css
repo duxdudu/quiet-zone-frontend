@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Light mode — pale blue sky */
+    --bg-primary:   #C1E8FF;
+    --bg-secondary: #ddf0ff;
+    --bg-card:      #ffffff;
+    --border:       #7DA0CA;
+    --text-primary: #021024;
+    --text-muted:   #5483B3;
+    --accent:       #052659;
+    --accent-hover: #021024;
+  }
+
+  .dark {
+    /* Dark mode — deep navy */
+    --bg-primary:   #021024;
+    --bg-secondary: #052659;
+    --bg-card:      #0a1f3d;
+    --border:       #0e2d52;
+    --text-primary: #C1E8FF;
+    --text-muted:   #7DA0CA;
+    --accent:       #5483B3;
+    --accent-hover: #7DA0CA;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  * {
+    transition: background-color 0.25s ease, border-color 0.25s ease;
+  }
+}
+
+@layer utilities {
+  .status-quiet    { @apply bg-green-500/15  text-green-700  dark:text-green-300  border-green-500/40; }
+  .status-moderate { @apply bg-yellow-500/15 text-yellow-700 dark:text-yellow-300 border-yellow-500/40; }
+  .status-loud     { @apply bg-orange-500/15 text-orange-700 dark:text-orange-300 border-orange-500/40; }
+  .status-critical { @apply bg-red-500/15    text-red-700    dark:text-red-300    border-red-500/40; }
+
+  .dot-quiet    { @apply bg-green-500; }
+  .dot-moderate { @apply bg-yellow-500; }
+  .dot-loud     { @apply bg-orange-500; }
+  .dot-critical { @apply bg-red-500; }
+
+  /* Card base */
+  .card {
+    background-color: var(--bg-card);
+    border-color: var(--border);
+    @apply rounded-2xl border;
+  }
+}
